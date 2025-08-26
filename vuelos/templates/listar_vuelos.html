@@ -1,0 +1,30 @@
+<html>
+<head>
+    <title>Listar Vuelos</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        h1 { color: #8e44ad; }
+        table { background: #fff; border-collapse: collapse; width: 80%; margin: 30px auto; box-shadow: 0 2px 8px #ccc; }
+        th, td { padding: 12px 18px; border: 1px solid #ddd; text-align: center; }
+        th { background: #8e44ad; color: #fff; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        a { display: block; margin: 20px auto; text-align: center; color: #2980b9; text-decoration: none; }
+        a:hover { color: #1abc9c; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center;">Lista de Vuelos</h1>
+    <table>
+        <tr><th>ID</th><th>Nombre</th><th>Tipo</th><th>Precio</th></tr>
+        {% for vuelo in vuelos %}
+        <tr>
+            <td>{{ vuelo.id }}</td>
+            <td>{% if vuelo.tipo == 'Internacional' %}<b>{{ vuelo.nombre }}</b>{% else %}{{ vuelo.nombre }}{% endif %}</td>
+            <td>{{ vuelo.tipo }}</td>
+            <td>{% if vuelo.tipo == 'Nacional' %}<span style="color:blue">${{ vuelo.precio|floatformat:0 }}</span>{% else %}${{ vuelo.precio|floatformat:0 }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>

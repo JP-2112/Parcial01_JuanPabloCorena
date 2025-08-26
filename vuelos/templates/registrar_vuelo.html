@@ -1,0 +1,23 @@
+<html>
+<head>
+    <title>Registrar Vuelo</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        h1 { color: #16a085; }
+        form { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px #ccc; max-width: 400px; margin: 40px auto; }
+        button { background: #16a085; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #1abc9c; }
+        a { display: block; margin: 20px auto; text-align: center; color: #2980b9; text-decoration: none; }
+        a:hover { color: #1abc9c; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center;">Registrar Vuelo</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Registrar</button>
+    </form>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>

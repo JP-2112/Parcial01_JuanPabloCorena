@@ -1,0 +1,22 @@
+<html>
+<head>
+    <title>Estadísticas de Vuelos</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        h1 { color: #e67e22; }
+        .stats { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px #ccc; max-width: 400px; margin: 40px auto; }
+        p { font-size: 1.2em; margin: 10px 0; }
+        a { display: block; margin: 20px auto; text-align: center; color: #2980b9; text-decoration: none; }
+        a:hover { color: #1abc9c; }
+    </style>
+</head>
+<body>
+    <div class="stats">
+        <h1>Estadísticas de Vuelos</h1>
+        <p>Vuelos Nacionales: <b>{{ nacionales }}</b></p>
+        <p>Vuelos Internacionales: <b>{{ internacionales }}</b></p>
+        <p>Promedio precio vuelos nacionales: <span style="color:green;">${{ promedio_nacionales|floatformat:0|default:"0" }}</span></p>
+        <a href="/">Volver al inicio</a>
+    </div>
+</body>
+</html>
